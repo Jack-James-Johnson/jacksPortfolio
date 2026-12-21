@@ -1,0 +1,101 @@
+@font-face {
+  font-family: "Lazydog";
+  src: url("../assets/fonts/Lazydog.woff2") format("woff2"),
+       url("../assets/fonts/Lazydog.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #000;
+  --ink: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* the live head render fills the hero; the halftone fade to black is drawn in its shader */
+#head {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+#head.ready { opacity: 1; }
+
+/* still image used when WebGL isn't available */
+.hero.no-webgl {
+  background: var(--bg) url("../assets/head/poster.png") 70% 40% / cover no-repeat;
+}
+
+/* soft edge so the render melts into the black page */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 90% 85% at 62% 42%, transparent 55%, var(--bg) 100%);
+}
+
+/* ---------- name ---------- */
+.name {
+  position: absolute;
+  z-index: 1;
+  left: clamp(20px, 6vw, 110px);
+  bottom: clamp(48px, 13vh, 160px);
+  margin: 0;
+  font-family: "Lazydog", "Comic Sans MS", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(64px, 12.5vw, 210px);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+  text-shadow: 0 0.04em 0.12em rgba(0, 0, 0, 0.55);
+}
+
+.name .line { display: block; white-space: nowrap; }
+.name .line--2 { margin-left: 0.55em; }
+
+/* portrait phones: head sits up top, name over the fade */
+@media (max-aspect-ratio: 4/5) {
+  .name {
+    font-size: clamp(56px, 19vw, 150px);
+    bottom: clamp(40px, 9vh, 120px);
+  }
+  .hero::after {
+    background: radial-gradient(ellipse 110% 70% at 50% 34%, transparent 55%, var(--bg) 100%);
+  }
+  .hero.no-webgl { background-position: 50% 20%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #head { transition: none; }
+}
