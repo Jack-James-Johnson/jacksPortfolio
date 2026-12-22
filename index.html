@@ -2,28 +2,102 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jack J. Johnson</title>
-  <meta name="description" content="Portfolio of Jack J. Johnson.">
+  <meta name="description" content="Jack J. Johnson is a final-year computer science student who makes things with code and sound.">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Jack J. Johnson">
-  <meta property="og:description" content="Portfolio of Jack J. Johnson.">
+  <meta property="og:description" content="Jack J. Johnson is a final-year computer science student who makes things with code and sound.">
   <meta property="og:image" content="assets/head/poster.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Lazydog.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <main class="hero">
-    <canvas id="head" aria-hidden="true"></canvas>
-    <h1 class="name">
-      <span class="line">Jack J.</span>
-      <span class="line line--2">Johnson</span>
-    </h1>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="posts.html">Posts</a>
+      <a href="https://www.linkedin.com/in/jack-james-johnson/">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <canvas id="head" aria-hidden="true"></canvas>
+      <div class="intro">
+        <h1 class="name" id="name" translate="no">
+          <span class="line">Jack J.</span>
+          <span class="line line--2">Johnson</span>
+        </h1>
+        <p class="bio">I’m a final-year computer science student who likes making things with code and sound. Lately that’s been a neural network that reads messages hidden in melodies, and the code and music for a pixel-art adventure game.</p>
+      </div>
+      <a class="cue" href="#work">See my work<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a>
+    </section>
+
+    <section class="work" id="work" aria-label="Recent work">
+      <div class="work__projects">
+        <h2 class="section-title">Projects</h2>
+        <ul class="teasers">
+          <li class="teaser">
+            <span class="reveal"><img class="teaser__art" src="assets/projects/planet-symphony.png" width="900" height="900" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3 translate="no"><a href="projects.html#planet-symphony">Planet Symphony</a></h3>
+              <p class="award-line">1st place at DurHack 2026</p>
+              <p>Sends text from one laptop to another as music.</p>
+            </div>
+          </li>
+          <li class="teaser">
+            <span class="reveal"><img class="teaser__art" src="assets/projects/spiralling-growth.png" width="500" height="500" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3 translate="no"><a href="projects.html#spiralling-growth">Spiralling Growth</a></h3>
+              <p>A pixel-art adventure game with a branching story.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="work__post">
+        <h2 class="section-title">Latest post</h2>
+        <div id="latest-post" aria-busy="true">
+          <div class="latest skeleton" aria-hidden="true">
+            <div class="sk sk--photo"></div>
+            <div class="sk sk--h3"></div>
+            <div class="sk sk--meta"></div>
+            <div class="sk sk--line"></div>
+            <div class="sk sk--line"></div>
+            <div class="sk sk--line sk--short"></div>
+          </div>
+          <noscript><p class="posts__message">The latest post needs JavaScript to show here. You can read it on <a href="https://www.linkedin.com/in/jack-james-johnson/">LinkedIn</a>.</p></noscript>
+        </div>
+        <p class="links"><a href="posts.html">All posts</a></p>
+      </div>
+    </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="site-footer__bar">
+      <p class="site-footer__name" translate="no">Jack J. Johnson</p>
+      <nav aria-label="Footer">
+        <ul class="site-footer__links">
+          <li><a href="./">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="posts.html">Posts</a></li>
+          <li><a href="https://www.linkedin.com/in/jack-james-johnson/">LinkedIn</a></li>
+          <li><a href="https://github.com/Jack-James-Johnson">GitHub</a></li>
+        </ul>
+      </nav>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
   <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/head.js" defer></script>
+  <script src="js/posts.js" defer></script>
 </body>
 </html>

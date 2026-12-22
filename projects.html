@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projects · Jack J. Johnson</title>
+  <meta name="description" content="Projects by Jack J. Johnson: Planet Symphony, which sends text as music, and Spiralling Growth, a pixel-art adventure game.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Projects · Jack J. Johnson">
+  <meta property="og:description" content="Planet Symphony, which sends text as music, and Spiralling Growth, a pixel-art adventure game.">
+  <meta property="og:image" content="assets/head/poster.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Lazydog.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="posts.html">Posts</a>
+      <a href="https://www.linkedin.com/in/jack-james-johnson/">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <h1 class="page-title">Projects</h1>
+
+    <article class="project" id="planet-symphony" aria-labelledby="planet-symphony-title">
+      <div class="project__art reveal" role="img" aria-label="A spinning pixel-art planet with green land, blue sea and white cloud">
+        <video width="600" height="600" poster="assets/projects/planet-symphony.png" muted loop playsinline preload="metadata" data-loop>
+          <source src="assets/projects/planet-symphony.webm" type='video/webm; codecs="vp9"'>
+          <source src="assets/projects/planet-symphony.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="project__text">
+        <h2 id="planet-symphony-title" translate="no">Planet Symphony</h2>
+        <p class="award"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5 11 9M15.5 2.5 13 9"/><circle cx="12" cy="15" r="6"/><path d="m10.6 13.6 1.6-1.1v5.3"/></svg>1st place in Qube Research &amp; Technologies’ challenge</p>
+        <p class="project__meta">DurHack 2026. Team of four. Python, PyTorch.</p>
+        <p>Sends text from one laptop to another as music. A message is turned into a melody in a chosen key and scale, played out loud, then picked up by a microphone and decoded back into text.</p>
+        <p>I built the receiver: I trained the neural network that recognises notes from spectrograms of the audio, and wrote the live listening that turns them back into words.</p>
+        <p class="links">
+          <a href="https://devpost.com/software/bluestooth?ref_content=user-portfolio&amp;ref_feature=in_progress">View on Devpost</a>
+          <a href="https://github.com/sarunasbend/durhack26" aria-label="Planet Symphony code on GitHub">Code on GitHub</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="project" id="spiralling-growth" aria-labelledby="spiralling-growth-title">
+      <div class="project__art reveal">
+        <img src="assets/projects/spiralling-growth.png" data-loop data-moving="assets/projects/spiralling-growth.webp" width="500" height="500" alt="The game’s title screen: a pixel-art figure curled up on a dark pink background with green shoots growing over it">
+      </div>
+      <div class="project__text">
+        <h2 id="spiralling-growth-title" translate="no">Spiralling Growth</h2>
+        <p class="project__meta">2025, browser game. JavaScript, HTML canvas.</p>
+        <p>A pixel-art adventure with a branching story. You wake up in a dark forest with no way out in sight, and each choice leads you further in, towards the creatures that live there or a quick death.</p>
+        <p>I built the game and its website, and made the music and sound. Molly Johnson, Hannah Wilson and Amara Wilson wrote and storyboarded it, and Amara drew and animated the art.</p>
+        <p class="links">
+          <a href="https://spiralling-growth.co.uk">Play the game</a>
+          <a href="https://github.com/Jack-James-Johnson/art-adventure" aria-label="Spiralling Growth code on GitHub">Code on GitHub</a>
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a class="next" href="posts.html"><span>Read my posts</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+    <div class="site-footer__bar">
+      <p class="site-footer__name" translate="no">Jack J. Johnson</p>
+      <nav aria-label="Footer">
+        <ul class="site-footer__links">
+          <li><a href="./">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="posts.html">Posts</a></li>
+          <li><a href="https://www.linkedin.com/in/jack-james-johnson/">LinkedIn</a></li>
+          <li><a href="https://github.com/Jack-James-Johnson">GitHub</a></li>
+        </ul>
+      </nav>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="js/motion.js" defer></script>
+</body>
+</html>

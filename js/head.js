@@ -3,7 +3,8 @@
  * - Low-poly head with flat facets and a photo texture (assets/head/).
  * - The lower part of the screen breaks into halftone dots that shrink to nothing,
  *   so the head fades into the black page.
- * - Slow sway, follows the pointer a little. Holds still under prefers-reduced-motion.
+ * - Slow sway, follows the pointer a little. Played and paused by js/motion.js, which starts paused
+ *   under prefers-reduced-motion; while paused the head holds its pose.
  */
 (function () {
   "use strict";
@@ -126,33 +127,40 @@
   }).catch(() => hero.classList.add("no-webgl"));
 
   // ---- motion ----
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   window.addEventListener("pointermove", e => {
     pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
 
-  let raf = 0, visible = true;
-  function draw(t) {
-    const time = t / 1000;
-    const move = !still.matches;
-    pointer.x += (pointer.tx - pointer.x) * 0.05;
-    pointer.y += (pointer.ty - pointer.y) * 0.05;
-    head.rotation.y = BASE_YAW + (move ? Math.sin(time * 0.22) * 0.32 + pointer.x * 0.22 : 0);
-    head.rotation.x = move ? pointer.y * 0.08 + Math.sin(time * 0.31) * 0.03 : 0;
-    head.position.y = move ? Math.sin(time * 0.6) * 0.01 : 0;
+  function playing() {
+    return window.Motion ? window.Motion.playing() : !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  // the sway runs on its own clock, which stops while paused, so playing again carries on smoothly
+  let clock = 0, last = 0, raf = 0, visible = true;
+  function pose() {
+    head.rotation.y = BASE_YAW + Math.sin(clock * 0.22) * 0.32 + pointer.x * 0.22;
+    head.rotation.x = pointer.y * 0.08 + Math.sin(clock * 0.31) * 0.03;
+    head.position.y = Math.sin(clock * 0.6) * 0.01;
     renderer.render(scene, camera);
   }
   function loop(t) {
-    draw(t);
-    raf = visible && !still.matches ? requestAnimationFrame(loop) : 0;
+    clock += last ? Math.min((t - last) / 1000, 0.1) : 0;
+    last = t;
+    pointer.x += (pointer.tx - pointer.x) * 0.05;
+    pointer.y += (pointer.ty - pointer.y) * 0.05;
+    pose();
+    if (visible && playing()) raf = requestAnimationFrame(loop);
+    else { raf = 0; last = 0; }
   }
   function start() {
-    if (!raf) raf = requestAnimationFrame(loop);
+    if (raf || !head.children.length) return;
+    if (visible && playing()) raf = requestAnimationFrame(loop);
+    else pose();
   }
   // stop rendering when the hero is off screen or the tab is hidden
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(hero);
   document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible) start(); });
-  still.addEventListener?.("change", () => start());
+  document.addEventListener("motionchange", start);
 })();
