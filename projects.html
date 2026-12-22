@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Projects · Jack J. Johnson</title>
-  <meta name="description" content="Projects by Jack J. Johnson: Planet Symphony, which sends text as music, and Spiralling Growth, a pixel-art adventure game.">
+  <meta name="description" content="Projects by Jack J. Johnson: Planet Symphony, which sends text as music, a dissertation on modernising Early Modern English spelling, and Spiralling Growth, a pixel-art adventure game.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Projects · Jack J. Johnson">
-  <meta property="og:description" content="Planet Symphony, which sends text as music, and Spiralling Growth, a pixel-art adventure game.">
+  <meta property="og:description" content="Planet Symphony, which sends text as music, a dissertation on modernising Early Modern English spelling, and Spiralling Growth, a pixel-art adventure game.">
   <meta property="og:image" content="assets/head/poster.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -49,6 +49,18 @@
       </div>
     </article>
 
+    <article class="project" id="dissertation" aria-labelledby="dissertation-title">
+      <div class="project__art reveal">
+        <img src="assets/projects/dissertation.png" data-loop data-moving="assets/projects/dissertation.webp" width="560" height="560" alt="A pixel-art page of old printed English where each old spelling is given its modern form: shalbe becomes shall be, to morrow becomes tomorrow, seyd becomes said, and then becomes than">
+      </div>
+      <div class="project__text">
+        <h2 id="dissertation-title">Normalising Early Modern English</h2>
+        <p class="project__meta">Dissertation, 2026. Python, PyTorch.</p>
+        <p>English spelling stayed unsettled long after the printing press arrived, so older texts spell the same word many ways and even split or join words differently: <i>shalbe</i> for <i>shall&nbsp;be</i>, <i>to&nbsp;morrow</i> for <i>tomorrow</i>. Tools built for modern English stumble over them, so the first step is to bring the spelling up to date.</p>
+        <p>For my dissertation I built a segmental recurrent neural network in PyTorch that does this, and trained it on three collections of texts from 1386 to 1698, about 1.2 million tokens in all. On text it hadn’t seen, it gets 94.5% of words right, within a point of published systems. Breaking the results down showed its limit: it only knows a fixed list of modern words, so it gets just 39.8% of unfamiliar words right. I proposed a character-level decoder to remove that limit.</p>
+      </div>
+    </article>
+
     <article class="project" id="spiralling-growth" aria-labelledby="spiralling-growth-title">
       <div class="project__art reveal">
         <img src="assets/projects/spiralling-growth.png" data-loop data-moving="assets/projects/spiralling-growth.webp" width="500" height="500" alt="The game’s title screen: a pixel-art figure curled up on a dark pink background with green shoots growing over it">
@@ -75,8 +87,10 @@
           <li><a href="./">Home</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="posts.html">Posts</a></li>
+          <li><a href="assets/Jack-Johnson-CV.pdf" type="application/pdf">CV (PDF)</a></li>
           <li><a href="https://www.linkedin.com/in/jack-james-johnson/">LinkedIn</a></li>
           <li><a href="https://github.com/Jack-James-Johnson">GitHub</a></li>
+          <li><a href="mailto:jackjamesjohnson@aol.com">jackjamesjohnson@aol.com</a></li>
         </ul>
       </nav>
       <a href="#top">Back to top</a>

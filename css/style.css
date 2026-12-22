@@ -140,8 +140,12 @@ button:focus-visible {
   cursor: pointer;
   transition: transform 0.15s var(--ease-out);
 }
+a.pill { text-decoration: none; }
 .pill:hover { border-color: var(--ink); background: rgba(255, 255, 255, 0.12); }
 .pill:active { transform: scale(0.96); }
+/* the main call to action: white on black */
+.pill--solid { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.pill--solid:hover { border-color: var(--ink-soft); background: var(--ink-soft); }
 
 .motion-toggle svg { width: 13px; height: 13px; fill: currentColor; flex: none; }
 .motion-toggle { flex: none; padding: 0 16px 0 14px; color: var(--ink-soft); }
@@ -232,6 +236,16 @@ button:focus-visible {
   text-wrap: nowrap;
 }
 
+/* email and CV, under the bio */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: clamp(18px, 3vh, 30px) 0 0;
+}
+.actions .pill { padding: 0 20px 0 16px; font-size: 1rem; }
+.actions svg { width: 17px; height: 17px; flex: none; }
+
 .name .line { display: block; white-space: nowrap; }
 .name .line--2 { margin-left: 0.55em; }
 
@@ -263,6 +277,13 @@ button:focus-visible {
 }
 @media (max-aspect-ratio: 4/5), (max-width: 760px) {
   .cue { display: none; }
+}
+/* short portrait phones: tighten the intro so the bio and buttons stay below the face */
+@media (max-aspect-ratio: 4/5) and (max-height: 760px) {
+  .intro { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .name { font-size: clamp(52px, 17vw, 150px); }
+  .bio { margin-top: 14px; font-size: 0.9375rem; line-height: 1.45; }
+  .actions { margin-top: 12px; }
 }
 
 /* ---------- shared: page and section titles, text links ---------- */
